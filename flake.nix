@@ -33,6 +33,8 @@
             ];
             # A failing test aborts every closure that depends on the package. Upstream and nixpkgs already run the suite for this upstream release.
             doCheck = false;
+            # The release's web UI build runs publint, which shells out to `npm pack` and writes to the npm cache. npm-config-hook leaves that cache at the read-only npmDeps store path unless asked otherwise.
+            makeCacheWritable = true;
             preConfigure = ''
               pushd ${pin.npmRoot}
               LLAMA_BUILD_NUMBER=${pin.buildNumber} npm run build
