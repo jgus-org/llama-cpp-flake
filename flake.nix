@@ -24,14 +24,8 @@
     {
       overlays.default = final: prev: {
         llama-cpp = prev.llama-cpp.overrideAttrs (
-          _: previousAttrs:
-          let
-            # The channel's recipe names the web UI location for the channel's own release; the pinned source has its own. A version branch whose pin predates the field keeps the channel's value until its next bump refills the pin.
-            npmRoot = pin.npmRoot or previousAttrs.npmRoot;
-          in
-          {
-            inherit npmRoot;
-            inherit (pin) npmDepsHash version;
+          _: previousAttrs: {
+            inherit (pin) npmDepsHash npmRoot version;
             # The channel's recipe bakes the build number and commit from its own release into the binary.
             cmakeFlags = previousAttrs.cmakeFlags ++ [
               (final.lib.cmakeFeature "LLAMA_BUILD_NUMBER" pin.buildNumber)
@@ -40,7 +34,7 @@
             # A failing test aborts every closure that depends on the package. Upstream and nixpkgs already run the suite for this upstream release.
             doCheck = false;
             preConfigure = ''
-              pushd ${npmRoot}
+              pushd ${pin.npmRoot}
               LLAMA_BUILD_NUMBER=${pin.buildNumber} npm run build
               popd
             '';
