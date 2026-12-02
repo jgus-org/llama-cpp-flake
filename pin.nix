@@ -1,9 +1,9 @@
 # Auto-managed by `nix run .#update-version`. Manual edits will be overwritten by the next bump.
 {
-  buildNumber = "12774";
-  npmDepsHash = "sha256-lKvSNPTG1Mh0Z+zC4yKhS/spZH+oz4BnznwhCqhrREE=";
-  npmRoot = "ui/lib/ui";
-  sourceHash = "sha256-0O3An2dgjy3HGF6T3ZDiEPwnv26+6B8os7htE6ocG8I=";
-  sourceRev = "171527522610996f5f0acf12334e185156ca8f44";
-  version = "1.1.0";
+  buildNumber = "10621";
+  npmDepsHash = "sha256-2Q7XhaLAArmviOLdQsNbYTfdyDE5pW9lR26cRHEVl9k=";
+  npmRoot = "tools/ui";
+  sourceHash = "sha256-vVq7+eUN6NXZuqm7Jwlr4iFDV1PjNzQ6nK9AR2zvZYM=";
+  sourceRev = "c1d0e7a004015f23bc0233470b747b596f29b264";
+  version = "0.3.0";
 }
