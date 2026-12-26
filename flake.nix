@@ -35,6 +35,8 @@
             doCheck = false;
             # The release's web UI build runs publint, which shells out to `npm pack` and writes to the npm cache. npm-config-hook leaves that cache at the read-only npmDeps store path unless asked otherwise.
             makeCacheWritable = true;
+            # Some releases' lockfiles pin tarball URLs in package.json (the 1.0.0 web UI pins llama-brand by codeload URL). npm 12 defaults allow-remote to none; the prefetch-npm-deps cache already holds the tarballs, so root admits the declared URL and nothing else.
+            npmInstallFlags = [ "--allow-remote=root" ];
             preConfigure = ''
               pushd ${pin.npmRoot}
               LLAMA_BUILD_NUMBER=${pin.buildNumber} npm run build
